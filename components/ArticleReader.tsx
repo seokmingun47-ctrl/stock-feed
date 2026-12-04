@@ -6,6 +6,7 @@ import type { User, Comment } from "@/lib/community";
 import SourceAvatar from "./SourceAvatar";
 import LikeButton from "./LikeButton";
 import StockChart from "./StockChart";
+import AdSlot from "./AdSlot";
 import { timeAgo } from "@/lib/format";
 import { handleNoCredits } from "@/lib/nocredits";
 
@@ -512,6 +513,11 @@ export default function ArticleReader({
               // eslint-disable-next-line @next/next/no-img-element
               <img src={image as string} alt="" onError={() => setImgOk(false)} className="mt-4 w-full rounded-xl object-cover" />
             )}
+
+            {/* 본문 광고. 프로는 '광고 없이 이용'이 유료 혜택이라 제외한다.
+                기사가 바뀌면 <ins>를 새로 만들어야 해서 link를 key로 준다. */}
+            <AdSlot key={article.link} hidden={Boolean(user?.isPro)} />
+
             {isSocial ? null : !data ? (
               <Loading message="본문을 가져와 한국어로 번역하는 중…" />
             ) : data.ok && data.paragraphs && data.paragraphs.length > 0 ? (
